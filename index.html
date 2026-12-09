@@ -39,12 +39,12 @@ header .btn{padding:.4rem .9rem}
 .cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
 .facts{display:flex;gap:1.6rem;flex-wrap:wrap;margin:2rem 0 0;padding:0;list-style:none;font-size:.95rem;color:var(--steel)}
 .facts b{display:block;color:var(--ink);font-size:1.05rem}
-.topo{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1rem}
+.topo{position:relative;overflow:hidden;background:radial-gradient(ellipse at 86% 12%,color-mix(in srgb,var(--cobalt) 9%,var(--card)),var(--card) 52%);border:1px solid var(--line);border-radius:1rem;padding:1.25rem;box-shadow:0 18px 45px color-mix(in srgb,var(--ink) 9%,transparent)}.topo-title{font-size:1.05rem;font-weight:800;margin:0 0 .1rem}.topo-kicker{font-size:.77rem;letter-spacing:.11em;text-transform:uppercase;color:var(--led);font-weight:800;margin:0 0 .2rem}.topo-head{margin:0 0 .4rem}
 .topo svg{width:100%;height:auto;display:block}
 .topo .ln{stroke:var(--steel);stroke-width:2.5;fill:none}.topo .ln.vpn{stroke:var(--cobalt);stroke-dasharray:6 5}
-.node{cursor:pointer}.node rect{fill:var(--soft);stroke:var(--ink);stroke-width:2;transition:fill .15s}
+.node{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .2s,filter .2s}.node rect{fill:color-mix(in srgb,var(--card) 72%,var(--soft));stroke:var(--line);stroke-width:2;transition:fill .2s,stroke .2s,filter .2s}.node:hover,.node:focus-visible{transform:translateY(-3px);filter:drop-shadow(0 6px 8px color-mix(in srgb,var(--cobalt) 24%,transparent))}
 .node text{font:600 13px system-ui,sans-serif;fill:var(--ink);pointer-events:none}
-.node:hover rect{fill:var(--line)}.node.on rect{fill:var(--cobalt);stroke:var(--cobalt)}.node.on text{fill:#fff}
+.node:hover rect{fill:var(--soft);stroke:var(--cobalt)}.node.on rect{fill:var(--cobalt);stroke:var(--cobalt);filter:drop-shadow(0 4px 8px color-mix(in srgb,var(--cobalt) 30%,transparent))}.node.on text{fill:#fff}
 .node:focus-visible rect{stroke:var(--amber);stroke-width:4}
 #info{margin:.8rem 0 0;padding:.8rem 1rem;border-left:4px solid var(--cobalt);background:var(--soft);border-radius:.2rem;font-size:.97rem;min-height:4.4rem}
 .hint{font-size:.85rem;color:var(--steel);margin:.6rem 0 0}
@@ -102,19 +102,19 @@ footer{background:var(--ink);color:var(--paper);padding:1.4rem 0;font-size:.92re
 </div>
 <ul class="facts"><li><b>Windows et Linux</b>installation, dépannage</li><li><b>VPN et pare-feu</b>sécurisation d’accès</li><li><b>Python</b>automatisation</li></ul>
 </div>
-<div class="topo">
+<div class="topo"><div class="topo-head"><p class="topo-kicker">En pratique</p><p class="topo-title">Mon univers technique</p></div>
 <svg viewBox="0 0 520 290" role="group" aria-label="Schéma réseau interactif">
 <path class="ln vpn" d="M190 76V130"/>
 <path class="ln" d="M110 158H140M240 158H270M370 158H385M385 88V228M385 88H400M385 228H400"/>
-<g class="node on" data-k="poste" tabindex="0" role="button" aria-pressed="true"><rect x="10" y="130" width="100" height="56" rx="6"/><text x="60" y="163" text-anchor="middle">Poste</text></g>
-<g class="node" data-k="fw" tabindex="0" role="button" aria-pressed="false"><rect x="140" y="130" width="100" height="56" rx="6"/><text x="190" y="163" text-anchor="middle">Pare-feu</text></g>
-<g class="node" data-k="vpn" tabindex="0" role="button" aria-pressed="false"><rect x="140" y="20" width="100" height="56" rx="6"/><text x="190" y="53" text-anchor="middle">VPN</text></g>
-<g class="node" data-k="net" tabindex="0" role="button" aria-pressed="false"><rect x="270" y="130" width="100" height="56" rx="6"/><text x="320" y="163" text-anchor="middle">DNS / DHCP</text></g>
-<g class="node" data-k="srv" tabindex="0" role="button" aria-pressed="false"><rect x="400" y="60" width="100" height="56" rx="6"/><text x="450" y="93" text-anchor="middle">Serveurs</text></g>
-<g class="node" data-k="vm" tabindex="0" role="button" aria-pressed="false"><rect x="400" y="200" width="100" height="56" rx="6"/><text x="450" y="226" text-anchor="middle"><tspan x="450">Machines</tspan><tspan x="450" dy="16">virtuelles</tspan></text></g>
+<g class="node on" data-k="poste" tabindex="0" role="button" aria-pressed="true"><rect x="10" y="130" width="100" height="56" rx="28"/><text x="60" y="163" text-anchor="middle">Poste</text></g>
+<g class="node" data-k="fw" tabindex="0" role="button" aria-pressed="false"><rect x="140" y="130" width="100" height="56" rx="28"/><text x="190" y="163" text-anchor="middle">Pare-feu</text></g>
+<g class="node" data-k="vpn" tabindex="0" role="button" aria-pressed="false"><rect x="140" y="20" width="100" height="56" rx="28"/><text x="190" y="53" text-anchor="middle">VPN</text></g>
+<g class="node" data-k="net" tabindex="0" role="button" aria-pressed="false"><rect x="270" y="130" width="100" height="56" rx="28"/><text x="320" y="163" text-anchor="middle">DNS / DHCP</text></g>
+<g class="node" data-k="srv" tabindex="0" role="button" aria-pressed="false"><rect x="400" y="60" width="100" height="56" rx="28"/><text x="450" y="93" text-anchor="middle">Serveurs</text></g>
+<g class="node" data-k="vm" tabindex="0" role="button" aria-pressed="false"><rect x="400" y="200" width="100" height="56" rx="28"/><text x="450" y="226" text-anchor="middle"><tspan x="450">Machines</tspan><tspan x="450" dy="16">virtuelles</tspan></text></g>
 </svg>
 <p id="info" aria-live="polite"></p>
-<p class="hint">Sélectionnez un élément du schéma pour voir ce que je sais en faire.</p>
+<p class="hint">Cliquez sur une bulle pour découvrir mes compétences.</p>
 </div>
 </div>
 
