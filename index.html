@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zacharie Karbache – Alternant systèmes et réseaux</title>
+<meta name="description" content="Portfolio de Zacharie Karbache, alternant technicien systèmes et réseaux chez Dupont Sécurité (BTS SIO SISR, UTEC Melun).">
+<style>
+:root{--ink:#142238;--paper:#eef2f7;--card:#fff;--soft:#e2e9f2;--steel:#4b5d75;--cobalt:#2a4bd7;--led:#12805f;--amber:#f5b301;--line:#c6d2e0;--max:70rem}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e9eff7;--paper:#0f1a2b;--card:#16253a;--soft:#1d3049;--steel:#a8b9cf;--cobalt:#8fa8ff;--led:#4fd6a3;--line:#2c4260}}
+:root[data-theme="dark"]{--ink:#e9eff7;--paper:#0f1a2b;--card:#16253a;--soft:#1d3049;--steel:#a8b9cf;--cobalt:#8fa8ff;--led:#4fd6a3;--line:#2c4260}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:11}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(5rem + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.05rem/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0 0 .6rem}
+h1{font-size:clamp(2.6rem,7vw,4.6rem)}h2{font-size:1.6rem}h3{font-size:1.15rem;letter-spacing:-.01em}
+a{color:var(--cobalt)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:var(--amber);color:#1a1200;padding:.5rem 1rem;z-index:20}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 1.25rem}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--ink);color:var(--paper)}
+header .wrap{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;padding-block:.65rem}
+header a{color:inherit;text-decoration:none}
+.brand{font-weight:800;margin-right:auto}
+nav{display:flex;gap:1.1rem;flex-wrap:wrap;font-size:.95rem}
+nav a{padding:.2rem 0;border-bottom:2px solid transparent}nav a:hover{border-color:var(--amber)}
+.btn{display:inline-block;padding:.65rem 1.2rem;border-radius:.35rem;font-weight:700;text-decoration:none;background:var(--amber);color:#1a1200!important;border:2px solid var(--amber)}
+.btn:hover{filter:brightness(1.07)}
+.btn.alt{background:transparent;color:var(--ink)!important;border-color:var(--ink)}
+.btn.alt:hover{background:var(--ink);color:var(--paper)!important}
+header .btn{padding:.4rem .9rem}
+.hero{padding:3.5rem 0;display:grid;grid-template-columns:1.05fr 1fr;gap:2.5rem;align-items:center}
+.status{display:inline-flex;align-items:center;gap:.55rem;background:var(--card);border:1px solid var(--line);border-radius:2rem;padding:.3rem .9rem;font-size:.92rem;font-weight:600;margin-bottom:1.2rem}
+.status i{width:.7rem;height:.7rem;border-radius:50%;background:var(--led);box-shadow:0 0 0 4px color-mix(in srgb,var(--led) 25%,transparent)}
+.lead{font-size:1.2rem;color:var(--steel);max-width:34rem;margin:1rem 0 0}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
+.facts{display:flex;gap:1.6rem;flex-wrap:wrap;margin:2rem 0 0;padding:0;list-style:none;font-size:.95rem;color:var(--steel)}
+.facts b{display:block;color:var(--ink);font-size:1.05rem}
+.topo{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1rem}
+.topo svg{width:100%;height:auto;display:block}
+.topo .ln{stroke:var(--steel);stroke-width:2.5;fill:none}.topo .ln.vpn{stroke:var(--cobalt);stroke-dasharray:6 5}
+.node{cursor:pointer}.node rect{fill:var(--soft);stroke:var(--ink);stroke-width:2;transition:fill .15s}
+.node text{font:600 13px system-ui,sans-serif;fill:var(--ink);pointer-events:none}
+.node:hover rect{fill:var(--line)}.node.on rect{fill:var(--cobalt);stroke:var(--cobalt)}.node.on text{fill:#fff}
+.node:focus-visible rect{stroke:var(--amber);stroke-width:4}
+#info{margin:.8rem 0 0;padding:.8rem 1rem;border-left:4px solid var(--cobalt);background:var(--soft);border-radius:.2rem;font-size:.97rem;min-height:4.4rem}
+.hint{font-size:.85rem;color:var(--steel);margin:.6rem 0 0}
+.sec{display:grid;grid-template-columns:12rem 1fr;gap:2rem;padding:3rem 0;border-top:1px solid var(--line)}
+.sec>h2{position:sticky;top:calc(5.5rem + env(safe-area-inset-top,0px));align-self:start}
+.grid{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:1.2rem}
+.proj{border-top:5px solid var(--cobalt)}
+.meta{color:var(--steel);font-size:.92rem;margin:0 0 .6rem}
+.proj dl{margin:.6rem 0}.proj dt{font-weight:700;font-size:.9rem;color:var(--cobalt)}.proj dd{margin:0 0 .5rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:.4rem 0 0}
+.tags li{background:var(--soft);border-radius:.3rem;padding:.15rem .55rem;font-size:.88rem}
+.badge{display:inline-block;font-size:.8rem;font-weight:700;border:2px solid var(--ink);border-radius:.3rem;padding:0 .5rem;margin-right:.4rem}
+.badge.att{border-color:var(--led)}.badge.inc{border-style:dashed;border-color:var(--steel)}
+.fiche{grid-column:1/-1;border-top-color:var(--led)}
+.fiche ul{margin:.3rem 0 .9rem}
+.note{color:var(--steel);border-left:4px solid var(--steel);padding-left:.8rem;max-width:46rem}
+.sec.perso{border-top:3px double var(--steel)}
+.tl{list-style:none;margin:0;padding:0 0 0 1.4rem;border-left:3px solid var(--line)}
+.tl li{position:relative;padding-bottom:1.5rem}
+.tl li::before{content:"";position:absolute;left:-2.07rem;top:.35rem;width:.85rem;height:.85rem;border-radius:50%;background:var(--paper);border:3px solid var(--cobalt)}
+.tl li.now::before{background:var(--led);border-color:var(--led)}
+.tl p{margin:.2rem 0}
+.contact{background:var(--ink);color:var(--paper);border-radius:.7rem;padding:2rem}
+.contact h3{font-size:1.6rem}.contact .btn.alt{color:var(--paper)!important;border-color:var(--paper)}
+.contact .btn.alt:hover{background:var(--paper);color:var(--ink)!important}
+.legal p{max-width:46rem;font-size:.95rem}
+footer{background:var(--ink);color:var(--paper);padding:1.4rem 0;font-size:.92rem}footer a{color:var(--paper)}
+@media(max-width:46rem){header .wrap{gap:.3rem .8rem}nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding-bottom:.3rem}}
+@media(max-width:52rem){.hero{grid-template-columns:1fr;padding-top:2rem}.sec{grid-template-columns:1fr;gap:1rem}.sec>h2{position:static}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contact">Aller au contact</a>
+<header>
+<div class="wrap">
+<a class="brand" href="#accueil">Zacharie Karbache</a>
+<nav aria-label="Navigation principale"><a href="#parcours">Parcours</a><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#veille">Veille</a><a href="#hors-alternance">Hors alternance</a></nav>
+<a class="btn" href="#contact">Contact</a>
+</div>
+</header>
+
+<main id="accueil" class="wrap">
+<div class="hero">
+<div>
+<p class="status"><i aria-hidden="true"></i>En alternance chez Dupont Sécurité depuis le 30 novembre 2026</p>
+<h1>Zacharie Karbache</h1>
+<p class="role" style="font-size:1.4rem;font-weight:700;margin:.4rem 0 0">Alternant technicien systèmes et réseaux</p>
+<p class="lead">Je comprends comment un système fonctionne, j’en trouve la panne et j’apporte une solution concrète. BTS SIO option SISR à l’UTEC de Melun.</p>
+<div class="cta">
+<a class="btn" href="mailto:zkarbache.pro@gmail.com">M’écrire un e-mail</a>
+<a class="btn alt" href="https://linkedin.com/in/zacharie-karbache-171516437" target="_blank" rel="noopener">Profil LinkedIn</a>
+</div>
+<ul class="facts"><li><b>Windows et Linux</b>installation, dépannage</li><li><b>VPN et pare-feu</b>sécurisation d’accès</li><li><b>Python</b>automatisation</li></ul>
+</div>
+<div class="topo">
+<svg viewBox="0 0 520 290" role="group" aria-label="Schéma réseau interactif">
+<path class="ln vpn" d="M190 76V130"/>
+<path class="ln" d="M110 158H140M240 158H270M370 158H385M385 88V228M385 88H400M385 228H400"/>
+<g class="node on" data-k="poste" tabindex="0" role="button" aria-pressed="true"><rect x="10" y="130" width="100" height="56" rx="6"/><text x="60" y="163" text-anchor="middle">Poste</text></g>
+<g class="node" data-k="fw" tabindex="0" role="button" aria-pressed="false"><rect x="140" y="130" width="100" height="56" rx="6"/><text x="190" y="163" text-anchor="middle">Pare-feu</text></g>
+<g class="node" data-k="vpn" tabindex="0" role="button" aria-pressed="false"><rect x="140" y="20" width="100" height="56" rx="6"/><text x="190" y="53" text-anchor="middle">VPN</text></g>
+<g class="node" data-k="net" tabindex="0" role="button" aria-pressed="false"><rect x="270" y="130" width="100" height="56" rx="6"/><text x="320" y="163" text-anchor="middle">DNS / DHCP</text></g>
+<g class="node" data-k="srv" tabindex="0" role="button" aria-pressed="false"><rect x="400" y="60" width="100" height="56" rx="6"/><text x="450" y="93" text-anchor="middle">Serveurs</text></g>
+<g class="node" data-k="vm" tabindex="0" role="button" aria-pressed="false"><rect x="400" y="200" width="100" height="56" rx="6"/><text x="450" y="226" text-anchor="middle"><tspan x="450">Machines</tspan><tspan x="450" dy="16">virtuelles</tspan></text></g>
+</svg>
+<p id="info" aria-live="polite"></p>
+<p class="hint">Sélectionnez un élément du schéma pour voir ce que je sais en faire.</p>
+</div>
+</div>
+
+<section class="sec" id="parcours">
+<h2>Parcours</h2>
+<ul class="tl">
+<li class="now"><h3>Alternance chez Dupont Sécurité</h3><p class="meta">Depuis le 30 novembre 2026</p>
+<p>Dès la première semaine, j’ai contribué au suivi et à la résolution de demandes d’assistance auprès de l’éditeur du logiciel métier de l’entreprise. <a href="#fiche-assistance">Voir la fiche de preuve.</a></p></li>
+<li><h3>BTS SIO option SISR</h3><p class="meta">UTEC, Melun · septembre 2026 – juin 2028</p>
+<p>Infrastructure, systèmes et réseaux : architecture, virtualisation, supervision, cybersécurité et administration des réseaux d’entreprise.</p></li>
+<li><h3>Licence 1 Droit, validée</h3><p class="meta">Université Évry Paris-Saclay · 2023 – 2024</p>
+<p>Une rigueur d’analyse et un esprit de synthèse que j’applique à la résolution d’incidents.</p></li>
+<li><h3>Baccalauréat général, mention Assez Bien</h3><p class="meta">2022</p></li>
+</ul>
+</section>
+
+<section class="sec" id="projets">
+<h2>Projets</h2>
+<div class="grid">
+<article class="card proj"><h3>Lab réseau sécurisé</h3><p class="meta">Lab personnel · en continu</p>
+<dl><dt>Objectif</dt><dd>Monter en compétence sur l’administration et la sécurisation d’environnements réseau hétérogènes.</dd>
+<dt>Réalisé</dt><dd>Machines virtuelles sous VirtualBox et Hyper-V, VPN, règles de pare-feu, adressage IP, dépannage Windows et Linux en maquette.</dd>
+<dt>Acquis</dt><dd>Les bases TCP/IP, DNS, DHCP et sécurité.</dd></dl>
+<ul class="tags"><li>VirtualBox</li><li>Hyper-V</li><li>VPN</li><li>Pare-feu</li><li>Debian/Ubuntu</li></ul></article>
+<article class="card proj"><h3>Scripts Python d’automatisation</h3><p class="meta">Projet personnel · depuis plusieurs années</p>
+<dl><dt>Objectif</dt><dd>Automatiser des tâches répétitives et renforcer ma logique de programmation en autodidacte.</dd>
+<dt>Réalisé</dt><dd>Scripts d’automatisation de tâches simples et mini-projets algorithmiques.</dd>
+<dt>Acquis</dt><dd>Une base solide, réutilisable pour le scripting système et réseau.</dd></dl>
+<ul class="tags"><li>Python</li><li>Automatisation</li><li>Algorithmique</li></ul></article>
+<article class="card proj"><h3>Veille cybersécurité</h3><p class="meta">Projet personnel · en continu</p>
+<dl><dt>Objectif</dt><dd>Rester à jour face à l’évolution rapide des menaces informatiques.</dd>
+<dt>Réalisé</dt><dd>Suivi régulier et structuré des vulnérabilités, des failles et de l’actualité du secteur.</dd>
+<dt>Acquis</dt><dd>Une culture cybersécurité actuelle, pour anticiper les risques courants.</dd></dl>
+<ul class="tags"><li>Vulnérabilités</li><li>Actualité cyber</li></ul></article>
+<article class="card proj fiche" id="fiche-assistance"><h3>Suivi de demandes d’assistance</h3><p class="meta">Alternance chez Dupont Sécurité · à partir du 1er décembre 2026</p>
+<p><b>Activité du référentiel BTS SIO SISR (rattachement indicatif) :</b> réponse aux incidents et aux demandes d’assistance.</p>
+<p><span class="badge">Visible dans les échanges</span></p>
+<ul><li>Plusieurs dossiers d’assistance ouverts auprès de l’éditeur du logiciel métier (messagerie, paramétrage, fonctionnement d’une fonction, procédure d’utilisation).</li>
+<li>Relances auprès du support pour obtenir des précisions.</li>
+<li>Transmission d’un diagnostic à un interlocuteur de l’entreprise.</li></ul>
+<p><span class="badge att">Confirmé par mon témoignage</span></p>
+<ul><li>Je confirme que les demandes ont été résolues. Cette clôture n’apparaît pas dans tous les échanges conservés.</li></ul>
+<p><span class="badge inc">Non détaillé</span></p>
+<ul><li>Mon action précise pour chaque dossier et les dates de résolution ne sont pas indiquées ici.</li></ul>
+<p class="meta">Fiche volontairement anonymisée : aucune référence de dossier, personne ou donnée technique sensible.</p></article>
+</div>
+</section>
+
+<section class="sec" id="competences">
+<h2>Compétences</h2>
+<div class="grid">
+<div class="card"><h3>Systèmes</h3><ul class="tags"><li>Windows 10/11</li><li>Windows Server (notions)</li><li>Debian / Ubuntu</li></ul></div>
+<div class="card"><h3>Virtualisation</h3><ul class="tags"><li>Hyper-V</li><li>VirtualBox</li><li>VMware Workstation</li></ul></div>
+<div class="card"><h3>Réseaux et sécurité</h3><ul class="tags"><li>TCP/IP</li><li>DNS</li><li>DHCP</li><li>Adressage IP</li><li>VPN</li><li>Pare-feu</li></ul></div>
+<div class="card"><h3>Support</h3><ul class="tags"><li>Diagnostic matériel et logiciel</li><li>Assistance utilisateurs</li><li>Résolution de problèmes</li></ul></div>
+<div class="card"><h3>Scripting et bureautique</h3><ul class="tags"><li>Python</li><li>Suite Office</li><li>Google Workspace</li></ul></div>
+<div class="card"><h3>Langues</h3><ul class="tags"><li>Français, langue maternelle</li><li>Anglais, niveau C1</li></ul></div>
+</div>
+</section>
+
+<section class="sec" id="veille">
+<h2>Veille</h2>
+<div>
+<p>Je suis régulièrement et de façon structurée les vulnérabilités, les failles et l’actualité cyber, pour anticiper les risques courants en entreprise.</p>
+</div>
+</section>
+
+<section class="sec perso" id="hors-alternance">
+<h2>Hors alternance</h2>
+<div>
+<p class="note">Projets numériques personnels et activité indépendante, distincts de mon alternance et de mes compétences SISR. Rubrique informative : ce site ne vend aucun service.</p>
+<div class="grid" style="margin-top:1.2rem">
+<article class="card"><h3>Modding de sauvegardes de jeux</h3><p class="meta">Projet numérique personnel · depuis plusieurs années</p>
+<p>Une pratique de longue date. Compétences mobilisées : analyse, résolution de problèmes, autonomie.</p></article>
+<article class="card"><h3>Personnalisation de consoles personnelles</h3><p class="meta">Appareils personnels · usage autorisé</p>
+<p>Une expérience de personnalisation de mes propres appareils. Compétences mobilisées : autonomie, résolution de problèmes.</p></article>
+<article class="card"><h3>Coaching individuel</h3><p class="meta">Activité indépendante rémunérée · jeux de combat et de stratégie</p>
+<p>J’accompagne des joueurs un à un sur certains jeux. Compétences mobilisées : pédagogie, communication avec les joueurs, analyse.</p></article>
+</div>
+</div>
+</section>
+
+<section class="sec" id="contact">
+<h2>Contact</h2>
+<div class="contact">
+<h3>Une question, une opportunité ?</h3>
+<p>Écrivez-moi, je réponds par e-mail.</p>
+<div class="cta">
+<a class="btn" href="mailto:zkarbache.pro@gmail.com">zkarbache.pro@gmail.com</a>
+<a class="btn alt" href="https://linkedin.com/in/zacharie-karbache-171516437" target="_blank" rel="noopener">LinkedIn</a>
+</div>
+</div>
+</section>
+
+<section class="sec legal" id="mentions">
+<h2>Mentions légales</h2>
+<div>
+<p><b>Éditeur et directeur de la publication :</b> Zacharie Karbache, site personnel de présentation de mon parcours, sans vente de produit ni de service. Contact : zkarbache.pro@gmail.com.</p>
+<p><b>Hébergement :</b> Ce portfolio est publié avec GitHub Pages (GitHub, Inc.). Des données techniques de connexion peuvent être traitées par le prestataire selon sa politique de confidentialité.</p>
+<p><b>Données personnelles (RGPD) :</b> ce site ne contient ni formulaire, ni cookie, ni outil de mesure d’audience. La seule donnée traitée est votre adresse e-mail si vous m’écrivez, uniquement pour vous répondre. Vous pouvez demander l’accès, la rectification ou la suppression de vos données par e-mail, et saisir la CNIL (cnil.fr) en cas de difficulté. L’hébergeur peut enregistrer des données techniques de connexion selon sa propre politique.</p>
+<p><b>Propriété intellectuelle :</b> les contenus de ce site sont de Zacharie Karbache, sauf mention contraire.</p>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 Zacharie Karbache · <a href="#mentions">Mentions légales</a> · <a href="mailto:zkarbache.pro@gmail.com">Contact</a></div></footer>
+
+<script>
+(function(){
+var T={
+poste:"Poste de travail : Windows 10/11 et Linux (Debian/Ubuntu), installation, configuration, dépannage et assistance aux utilisateurs.",
+fw:"Pare-feu : règles de filtrage et sécurisation des accès, mises en pratique dans ma maquette réseau.",
+vpn:"VPN : configuration d’un accès sécurisé dans mon lab personnel.",
+net:"Services réseau : TCP/IP, DNS, DHCP et adressage IP, avec le dépannage qui va avec.",
+srv:"Serveurs : Windows Server (notions) et Linux Debian/Ubuntu, déployés en machines virtuelles.",
+vm:"Virtualisation : Hyper-V, VirtualBox et VMware Workstation, création et gestion de VM Linux et Windows."};
+var nodes=document.querySelectorAll(".node"),info=document.getElementById("info");
+function pick(n){nodes.forEach(function(x){x.classList.remove("on");x.setAttribute("aria-pressed","false")});
+n.classList.add("on");n.setAttribute("aria-pressed","true");info.textContent=T[n.dataset.k]}
+nodes.forEach(function(n){n.addEventListener("click",function(){pick(n)});
+n.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(n)}})});
+pick(document.querySelector(".node.on"));
+})();
+</script>
+</body>
+</html>
